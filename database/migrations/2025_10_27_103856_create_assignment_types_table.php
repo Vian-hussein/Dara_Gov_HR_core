@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('assignment_types', function (Blueprint $table) {
+            $table->id();
+
+            $table->string('name');
+            $table->string('code')->unique();
+
+            $table->boolean('has_insurance')->default(false);
+            $table->boolean('can_get_promoted')->default(false);
+            $table->boolean('is_compensated')->default(false);
+
+            $table->boolean('is_active')->default(true);
+
+            $table->integer('min_months_for_promotion')->nullable();
+            $table->text('description')->nullable();
+
+            $table->timestamps();
+        });
+
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('assignment_types');
+    }
+};

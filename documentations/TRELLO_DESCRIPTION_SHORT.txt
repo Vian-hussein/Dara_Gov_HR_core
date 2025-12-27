@@ -1,0 +1,22 @@
+🏛️ **HR Management System - Daraa Government**
+
+A comprehensive full-stack HR Management System for Daraa, Syria Government. Complete employee lifecycle management with attendance tracking, leave management, payroll, and performance evaluation.
+
+**✨ Key Features:**
+• Employee Management (profiles, departments, positions)
+• Real-time Attendance Tracking with automated daily resolution
+• Leave Management (requests, approvals, balances)
+• Payroll & Compensation (salaries, allowances, bonuses)
+• Performance & Development (evaluations, training, career events)
+• Qualifications & Certifications tracking
+
+**🛠️ Tech Stack:**
+Backend: Laravel 11 + MySQL | Frontend: React 18 + Tailwind CSS | 36+ Models | 250+ API Endpoints
+
+**📊 Status:**
+✅ Database schema (50+ tables) | ✅ 36 Controllers with CRUD | ✅ Attendance system | ✅ Leave workflow | ✅ React UI Dashboard | ✅ Bilingual (Arabic/English) | 🚧 Additional UI pages | 📋 Reporting & Analytics
+
+**🔗 Repository:** https://github.com/mohamedmasalma/Dara_Gov_HR_core (Private)
+
+**👥 Team:** Branch protection enabled | PR workflow | Code reviews required
+

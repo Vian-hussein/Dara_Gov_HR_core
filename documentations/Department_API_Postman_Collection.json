@@ -1,0 +1,715 @@
+{
+    "info": {
+        "_postman_id": "department-api-collection",
+        "name": "Department API",
+        "description": "Complete API documentation for Department management endpoints",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Get All Departments",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/departments",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "departments"
+                    ]
+                },
+                "description": "Retrieve a list of all departments with their relationships (parent, departmentType, children, employees)."
+            },
+            "response": [
+                {
+                    "name": "Success Response",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/departments",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments"
+                            ]
+                        }
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Human Resources\",\n        \"code\": \"HR\",\n        \"department_type_id\": 1,\n        \"parent_id\": null,\n        \"location\": \"Building A\",\n        \"description\": \"HR Department\",\n        \"is_active\": true,\n        \"parent\": null,\n        \"departmentType\": {\n            \"id\": 1,\n            \"name\": \"Administrative\"\n        },\n        \"children\": [],\n        \"employees\": []\n    }\n]"
+                },
+                {
+                    "name": "Error Response",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/departments",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments"
+                            ]
+                        }
+                    },
+                    "status": "Internal Server Error",
+                    "code": 500,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "{\n    \"error\": \"Failed to retrieve departments. Database error occurred.\"\n}"
+                }
+            ]
+        },
+        {
+            "name": "Get Department by Code",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/departments/:department",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "departments",
+                        ":department"
+                    ],
+                    "variable": [
+                        {
+                            "key": "department",
+                            "value": "HR",
+                            "description": "Department code"
+                        }
+                    ]
+                },
+                "description": "Retrieve a specific department by its code. Returns department with all relationships loaded (parent, departmentType, children, employees, offices, positions, services, changes)."
+            },
+            "response": [
+                {
+                    "name": "Success Response",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/departments/HR",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments",
+                                "HR"
+                            ]
+                        }
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "{\n    \"id\": 1,\n    \"name\": \"Human Resources\",\n    \"code\": \"HR\",\n    \"department_type_id\": 1,\n    \"parent_id\": null,\n    \"location\": \"Building A\",\n    \"description\": \"HR Department\",\n    \"is_active\": true,\n    \"parent\": null,\n    \"departmentType\": {\n        \"id\": 1,\n        \"name\": \"Administrative\",\n        \"parentType\": null,\n        \"childTypes\": []\n    },\n    \"children\": [],\n    \"employees\": [],\n    \"offices\": [],\n    \"positions\": [],\n    \"services\": [],\n    \"changes\": []\n}"
+                },
+                {
+                    "name": "Not Found",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/departments/INVALID",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments",
+                                "INVALID"
+                            ]
+                        }
+                    },
+                    "status": "Not Found",
+                    "code": 404,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "{\n    \"error\": \"Department not found\"\n}"
+                },
+                {
+                    "name": "Missing Parameter",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/departments/",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments",
+                                ""
+                            ]
+                        }
+                    },
+                    "status": "Unprocessable Entity",
+                    "code": 422,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "{\n    \"error\": \"Department code is required\"\n}"
+                }
+            ]
+        },
+        {
+            "name": "Create Department",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Human Resources\",\n    \"code\": \"HR\",\n    \"department_type_id\": 1,\n    \"parent_id\": null,\n    \"location\": \"Building A\",\n    \"description\": \"HR Department\",\n    \"is_active\": true\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/departments",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "departments"
+                    ]
+                },
+                "description": "Create a new department. The code must be unique if provided.\n\n**Required Fields:**\n- `name` (string, max 255)\n- `department_type_id` (integer, must exist in department_types table)\n\n**Optional Fields:**\n- `code` (string, max 50, must be unique)\n- `parent_id` (integer, must exist in departments table)\n- `location` (string, max 255)\n- `description` (string)\n- `is_active` (boolean)"
+            },
+            "response": [
+                {
+                    "name": "Success Response",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Human Resources\",\n    \"code\": \"HR\",\n    \"department_type_id\": 1,\n    \"parent_id\": null,\n    \"location\": \"Building A\",\n    \"description\": \"HR Department\",\n    \"is_active\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/departments",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments"
+                            ]
+                        }
+                    },
+                    "status": "Created",
+                    "code": 201,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "{\n    \"id\": 1,\n    \"name\": \"Human Resources\",\n    \"code\": \"HR\",\n    \"department_type_id\": 1,\n    \"parent_id\": null,\n    \"location\": \"Building A\",\n    \"description\": \"HR Department\",\n    \"is_active\": true,\n    \"parent\": null\n}"
+                },
+                {
+                    "name": "Validation Error",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"\",\n    \"code\": \"HR\",\n    \"department_type_id\": 999\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/departments",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments"
+                            ]
+                        }
+                    },
+                    "status": "Unprocessable Entity",
+                    "code": 422,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"name\": [\n            \"The name field is required.\"\n        ],\n        \"department_type_id\": [\n            \"The selected department type id is invalid.\"\n        ],\n        \"code\": [\n            \"The code has already been taken.\"\n        ]\n    }\n}"
+                }
+            ]
+        },
+        {
+            "name": "Update Department",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Human Resources Updated\",\n    \"code\": \"HR-UPD\",\n    \"location\": \"Building B\",\n    \"is_active\": false\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/departments/:department",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "departments",
+                        ":department"
+                    ],
+                    "variable": [
+                        {
+                            "key": "department",
+                            "value": "HR",
+                            "description": "Department code"
+                        }
+                    ]
+                },
+                "description": "Update an existing department by its code. Only include fields that need to be updated.\n\n**Optional Fields (use 'sometimes' validation):**\n- `name` (string, max 255) - required if provided\n- `code` (string, max 50, must be unique excluding current department)\n- `department_type_id` (integer, must exist) - required if provided\n- `parent_id` (integer, must exist in departments table)\n- `location` (string, max 255)\n- `description` (string)\n- `is_active` (boolean)\n\n**Note:** Cannot set a department as its own parent or create circular references."
+            },
+            "response": [
+                {
+                    "name": "Success Response",
+                    "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Human Resources Updated\",\n    \"location\": \"Building B\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/departments/HR",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments",
+                                "HR"
+                            ]
+                        }
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "{\n    \"id\": 1,\n    \"name\": \"Human Resources Updated\",\n    \"code\": \"HR\",\n    \"department_type_id\": 1,\n    \"parent_id\": null,\n    \"location\": \"Building B\",\n    \"description\": \"HR Department\",\n    \"is_active\": true,\n    \"parent\": null\n}"
+                },
+                {
+                    "name": "Validation Error - Circular Reference",
+                    "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"parent_id\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/departments/HR",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments",
+                                "HR"
+                            ]
+                        }
+                    },
+                    "status": "Unprocessable Entity",
+                    "code": 422,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"parent_id\": [\n            \"Department cannot be its own parent\"\n        ]\n    }\n}"
+                },
+                {
+                    "name": "Not Found",
+                    "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Updated Name\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/departments/INVALID",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments",
+                                "INVALID"
+                            ]
+                        }
+                    },
+                    "status": "Not Found",
+                    "code": 404,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "{\n    \"error\": \"Department not found\"\n}"
+                }
+            ]
+        },
+        {
+            "name": "Delete Department",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/departments/:department",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "departments",
+                        ":department"
+                    ],
+                    "variable": [
+                        {
+                            "key": "department",
+                            "value": "HR",
+                            "description": "Department code"
+                        }
+                    ]
+                },
+                "description": "Delete a department by its code. **Note:** Cannot delete a department that has employees assigned to it."
+            },
+            "response": [
+                {
+                    "name": "Success Response",
+                    "originalRequest": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/departments/HR",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments",
+                                "HR"
+                            ]
+                        }
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "{\n    \"message\": \"Department deleted successfully\"\n}"
+                },
+                {
+                    "name": "Cannot Delete - Has Employees",
+                    "originalRequest": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/departments/HR",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments",
+                                "HR"
+                            ]
+                        }
+                    },
+                    "status": "Unprocessable Entity",
+                    "code": 422,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "{\n    \"error\": \"Cannot delete department with employees\"\n}"
+                },
+                {
+                    "name": "Not Found",
+                    "originalRequest": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/departments/INVALID",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments",
+                                "INVALID"
+                            ]
+                        }
+                    },
+                    "status": "Not Found",
+                    "code": 404,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "{\n    \"error\": \"Department not found\"\n}"
+                }
+            ]
+        },
+        {
+            "name": "Get Department Tree",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/departments/tree/hierarchy",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "departments",
+                        "tree",
+                        "hierarchy"
+                    ]
+                },
+                "description": "Retrieve the department hierarchy tree. Returns only root departments (departments with no parent) with their children relationships loaded recursively."
+            },
+            "response": [
+                {
+                    "name": "Success Response",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/departments/tree/hierarchy",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments",
+                                "tree",
+                                "hierarchy"
+                            ]
+                        }
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Human Resources\",\n        \"code\": \"HR\",\n        \"department_type_id\": 1,\n        \"parent_id\": null,\n        \"children\": [\n            {\n                \"id\": 2,\n                \"name\": \"Recruitment\",\n                \"code\": \"REC\",\n                \"parent_id\": 1,\n                \"children\": []\n            }\n        ]\n    }\n]"
+                },
+                {
+                    "name": "Error Response",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/departments/tree/hierarchy",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "departments",
+                                "tree",
+                                "hierarchy"
+                            ]
+                        }
+                    },
+                    "status": "Internal Server Error",
+                    "code": 500,
+                    "_postman_previewlanguage": "json",
+                    "header": [
+                        {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ],
+                    "body": "{\n    \"error\": \"Failed to retrieve department tree. Database error occurred.\"\n}"
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000",
+            "type": "string"
+        }
+    ]
+}

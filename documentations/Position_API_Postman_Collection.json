@@ -1,0 +1,974 @@
+{
+	"info": {
+		"_postman_id": "position-api-collection",
+		"name": "Position API",
+		"description": "Complete API documentation for Position management endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get All Positions",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/positions",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"positions"
+					]
+				},
+				"description": "Retrieve all positions with their department relationships. Positions are ordered by name."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"department_id\": 1,\n        \"name\": \"Software Engineer\",\n        \"description\": \"Develops and maintains software applications\",\n        \"department\": {\n            \"id\": 1,\n            \"name\": \"IT Department\"\n        }\n    },\n    {\n        \"id\": 2,\n        \"department_id\": 1,\n        \"name\": \"Senior Developer\",\n        \"description\": \"Leads development teams and projects\",\n        \"department\": {\n            \"id\": 1,\n            \"name\": \"IT Department\"\n        }\n    }\n]"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to retrieve positions. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Position by ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/positions/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"positions",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Position ID"
+						}
+					]
+				},
+				"description": "Retrieve a specific position by ID with all relationships loaded (department, employee positions with employees, and changes)."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"department_id\": 1,\n    \"name\": \"Software Engineer\",\n    \"description\": \"Develops and maintains software applications\",\n    \"department\": {\n        \"id\": 1,\n        \"name\": \"IT Department\"\n    },\n    \"employee_positions\": [\n        {\n            \"id\": 1,\n            \"employee_id\": 1,\n            \"position_id\": 1,\n            \"is_current\": true,\n            \"employee\": {\n                \"id\": 1,\n                \"first_name\": \"John\",\n                \"last_name\": \"Doe\"\n            }\n        }\n    ],\n    \"changes\": []\n}"
+				},
+				{
+					"name": "Error - Position Not Found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/positions/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\Position] 999\"\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to retrieve position. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Create Position",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"department_id\": 1,\n    \"name\": \"Software Engineer\",\n    \"description\": \"Develops and maintains software applications\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/positions",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"positions"
+					]
+				},
+				"description": "Create a new position.\n\n**Required Fields:**\n- `department_id` (integer, must exist in departments table)\n- `name` (string, max 255 characters)\n- `description` (string)\n\n**Note:** The department must exist and not be soft-deleted."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"department_id\": 1,\n    \"name\": \"Software Engineer\",\n    \"description\": \"Develops and maintains software applications\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"department_id\": 1,\n    \"name\": \"Software Engineer\",\n    \"description\": \"Develops and maintains software applications\",\n    \"department\": {\n        \"id\": 1,\n        \"name\": \"IT Department\"\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Missing Fields",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Software Engineer\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"department_id\": [\n            \"Department is required.\"\n        ],\n        \"description\": [\n            \"Position description is required.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Invalid Department",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"department_id\": 999,\n    \"name\": \"Software Engineer\",\n    \"description\": \"Develops and maintains software applications\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"department_id\": [\n            \"The selected department does not exist.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Name Too Long",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"department_id\": 1,\n    \"name\": \"This is a very long position name that exceeds the maximum allowed length of 255 characters and should trigger a validation error when submitted to the API endpoint for creating positions in the system. This name is intentionally too long to test the validation rules.\",\n    \"description\": \"Develops and maintains software applications\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"name\": [\n            \"Position name must not exceed 255 characters.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"department_id\": 1,\n    \"name\": \"Software Engineer\",\n    \"description\": \"Develops and maintains software applications\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to create position. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Position",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Senior Software Engineer\",\n    \"description\": \"Leads development teams and maintains complex software applications\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/positions/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"positions",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Position ID"
+						}
+					]
+				},
+				"description": "Update an existing position. Only include fields that need to be updated.\n\n**Optional Fields:**\n- `department_id` (integer, must exist in departments table)\n- `name` (string, max 255 characters)\n- `description` (string)\n\n**Note:** All fields are optional. Only provided fields will be updated."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Senior Software Engineer\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"department_id\": 1,\n    \"name\": \"Senior Software Engineer\",\n    \"description\": \"Develops and maintains software applications\",\n    \"department\": {\n        \"id\": 1,\n        \"name\": \"IT Department\"\n    }\n}"
+				},
+				{
+					"name": "Error - Position Not Found",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Senior Software Engineer\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/positions/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\Position] 999\"\n}"
+				},
+				{
+					"name": "Validation Error - Invalid Department",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"department_id\": 999\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"1"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"department_id\": [\n            \"The selected department does not exist.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Senior Software Engineer\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to update position. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Delete Position",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/positions/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"positions",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Position ID"
+						}
+					]
+				},
+				"description": "Delete (soft delete) a position by ID.\n\n**Note:** The position cannot be deleted if it has active employee assignments. You must reassign or deactivate employees before deleting the position."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"Position deleted successfully\"\n}"
+				},
+				{
+					"name": "Error - Position Not Found",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/positions/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\Position] 999\"\n}"
+				},
+				{
+					"name": "Error - Has Active Assignments",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"1"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Cannot delete position\",\n    \"message\": \"This position has active employee assignments. Please reassign or deactivate employees before deleting the position.\",\n    \"active_assignments_count\": 3\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to delete position. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Positions by Department",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/positions/department/:departmentId",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"positions",
+						"department",
+						":departmentId"
+					],
+					"variable": [
+						{
+							"key": "departmentId",
+							"value": "1",
+							"description": "Department ID"
+						}
+					]
+				},
+				"description": "Retrieve all positions for a specific department. Positions are ordered by name.\n\n**Note:** The department must exist. Returns 404 if department is not found."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/positions/department/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"department",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"department_id\": 1,\n        \"name\": \"Software Engineer\",\n        \"description\": \"Develops and maintains software applications\"\n    },\n    {\n        \"id\": 2,\n        \"department_id\": 1,\n        \"name\": \"Senior Developer\",\n        \"description\": \"Leads development teams and projects\"\n    }\n]"
+				},
+				{
+					"name": "Error - Invalid Department ID",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/positions/department/0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"department",
+								"0"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"department_id\": [\n            \"Department ID must be a positive integer.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error - Department Not Found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/positions/department/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"department",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Department not found\"\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/positions/department/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"positions",
+								"department",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to retrieve positions by department. Database error occurred.\"\n}"
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
+

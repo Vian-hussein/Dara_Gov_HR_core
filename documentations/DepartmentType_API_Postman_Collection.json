@@ -1,0 +1,714 @@
+{
+	"info": {
+		"_postman_id": "department-type-api-collection",
+		"name": "Department Type API",
+		"description": "Complete API documentation for Department Type management endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get All Department Types",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/department-types?active=true&level=1&root=true",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"department-types"
+					],
+					"query": [
+						{
+							"key": "active",
+							"value": "true",
+							"description": "Filter by active status (optional)",
+							"disabled": true
+						},
+						{
+							"key": "level",
+							"value": "1",
+							"description": "Filter by hierarchy level (optional, must be positive integer)",
+							"disabled": true
+						},
+						{
+							"key": "root",
+							"value": "true",
+							"description": "Filter root types only (optional)",
+							"disabled": true
+						}
+					]
+				},
+				"description": "Retrieve a list of all department types with their relationships (parentType, childTypes, departments). Supports optional query parameters for filtering."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/department-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"department-types"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"name_ar\": \"إداري\",\n        \"name_en\": \"Administrative\",\n        \"code\": \"ADMIN\",\n        \"hierarchy_level\": 1,\n        \"parent_type_id\": null,\n        \"description\": \"Administrative department type\",\n        \"is_active\": true,\n        \"parentType\": null,\n        \"childTypes\": [],\n        \"departments\": []\n    }\n]"
+				},
+				{
+					"name": "Invalid Level Parameter",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/department-types?level=abc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"department-types"
+							],
+							"query": [
+								{
+									"key": "level",
+									"value": "abc"
+								}
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"level\": [\n            \"Level must be a positive integer\"\n        ]\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Department Type by ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/department-types/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"department-types",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Department Type ID"
+						}
+					]
+				},
+				"description": "Retrieve a specific department type by its ID. Returns department type with all relationships loaded (parentType, childTypes, departments with their parent and departmentType)."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/department-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"department-types",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"name_ar\": \"إداري\",\n    \"name_en\": \"Administrative\",\n    \"code\": \"ADMIN\",\n    \"hierarchy_level\": 1,\n    \"parent_type_id\": null,\n    \"description\": \"Administrative department type\",\n    \"is_active\": true,\n    \"parentType\": null,\n    \"childTypes\": [],\n    \"departments\": [\n        {\n            \"id\": 1,\n            \"name\": \"Human Resources\",\n            \"parent\": null,\n            \"departmentType\": {\n                \"id\": 1,\n                \"name_ar\": \"إداري\"\n            }\n        }\n    ]\n}"
+				}
+			]
+		},
+		{
+			"name": "Create Department Type",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name_ar\": \"إداري\",\n    \"name_en\": \"Administrative\",\n    \"code\": \"ADMIN\",\n    \"hierarchy_level\": 1,\n    \"parent_type_id\": null,\n    \"description\": \"Administrative department type\",\n    \"is_active\": true\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/department-types",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"department-types"
+					]
+				},
+				"description": "Create a new department type. The code must be unique if provided.\n\n**Required Fields:**\n- `name_ar` (string, max 255) - Arabic name\n- `name_en` (string, max 255) - English name\n- `hierarchy_level` (integer, min 1)\n\n**Optional Fields:**\n- `code` (string, max 50, must be unique)\n- `parent_type_id` (integer, must exist in department_types table)\n- `description` (string)\n- `is_active` (boolean)"
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name_ar\": \"إداري\",\n    \"name_en\": \"Administrative\",\n    \"code\": \"ADMIN\",\n    \"hierarchy_level\": 1,\n    \"parent_type_id\": null,\n    \"description\": \"Administrative department type\",\n    \"is_active\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/department-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"department-types"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"name_ar\": \"إداري\",\n    \"name_en\": \"Administrative\",\n    \"code\": \"ADMIN\",\n    \"hierarchy_level\": 1,\n    \"parent_type_id\": null,\n    \"description\": \"Administrative department type\",\n    \"is_active\": true,\n    \"parentType\": null,\n    \"childTypes\": []\n}"
+				},
+				{
+					"name": "Validation Error",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name_ar\": \"\",\n    \"name_en\": \"Administrative\",\n    \"hierarchy_level\": 0,\n    \"parent_type_id\": 999\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/department-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"department-types"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"name_ar\": [\n            \"The name ar field is required.\"\n        ],\n        \"hierarchy_level\": [\n            \"The hierarchy level must be at least 1.\"\n        ],\n        \"parent_type_id\": [\n            \"The selected parent type id is invalid.\"\n        ],\n        \"code\": [\n            \"The code has already been taken.\"\n        ]\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Department Type",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name_ar\": \"إداري محدث\",\n    \"name_en\": \"Administrative Updated\",\n    \"code\": \"ADMIN-UPD\",\n    \"is_active\": false\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/department-types/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"department-types",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Department Type ID"
+						}
+					]
+				},
+				"description": "Update an existing department type by its ID. Only include fields that need to be updated.\n\n**Optional Fields (use 'sometimes' validation):**\n- `name_ar` (string, max 255) - required if provided\n- `name_en` (string, max 255) - required if provided\n- `code` (string, max 50, must be unique excluding current department type)\n- `hierarchy_level` (integer, min 1) - required if provided\n- `parent_type_id` (integer, must exist in department_types table)\n- `description` (string)\n- `is_active` (boolean)\n\n**Note:** Cannot set a department type as its own parent, cannot set a child type as parent, and cannot create circular references."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name_ar\": \"إداري محدث\",\n    \"name_en\": \"Administrative Updated\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/department-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"department-types",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"name_ar\": \"إداري محدث\",\n    \"name_en\": \"Administrative Updated\",\n    \"code\": \"ADMIN\",\n    \"hierarchy_level\": 1,\n    \"parent_type_id\": null,\n    \"description\": \"Administrative department type\",\n    \"is_active\": true,\n    \"parentType\": null,\n    \"childTypes\": []\n}"
+				},
+				{
+					"name": "Validation Error - Circular Reference",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"parent_type_id\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/department-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"department-types",
+								"1"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"parent_type_id\": [\n            \"Department type cannot be its own parent\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Child as Parent",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"parent_type_id\": 2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/department-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"department-types",
+								"1"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"parent_type_id\": [\n            \"Cannot set a child type as parent\"\n        ]\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Delete Department Type",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/department-types/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"department-types",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Department Type ID"
+						}
+					]
+				},
+				"description": "Delete a department type by its ID. **Note:** Cannot delete a department type that has associated departments or child types."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/department-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"department-types",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"Department type deleted successfully\"\n}"
+				},
+				{
+					"name": "Cannot Delete - Has Departments",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/department-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"department-types",
+								"1"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Cannot delete department type with associated departments\"\n}"
+				},
+				{
+					"name": "Cannot Delete - Has Child Types",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/department-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"department-types",
+								"1"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Cannot delete department type with child types\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Root Department Types",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/department-types/roots/all",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"department-types",
+						"roots",
+						"all"
+					]
+				},
+				"description": "Retrieve all root department types (types with no parent) that are active. Returns root types with their childTypes relationships loaded."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/department-types/roots/all",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"department-types",
+								"roots",
+								"all"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"name_ar\": \"إداري\",\n        \"name_en\": \"Administrative\",\n        \"code\": \"ADMIN\",\n        \"hierarchy_level\": 1,\n        \"parent_type_id\": null,\n        \"is_active\": true,\n        \"childTypes\": [\n            {\n                \"id\": 2,\n                \"name_ar\": \"فرعي\",\n                \"name_en\": \"Sub\",\n                \"parent_type_id\": 1\n            }\n        ]\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Get Department Types Tree",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/department-types/tree/hierarchy",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"department-types",
+						"tree",
+						"hierarchy"
+					]
+				},
+				"description": "Retrieve the department types hierarchy tree. Returns only root department types (types with no parent) with their childTypes relationships loaded recursively, ordered by hierarchy_level and name_ar."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/department-types/tree/hierarchy",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"department-types",
+								"tree",
+								"hierarchy"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"name_ar\": \"إداري\",\n        \"name_en\": \"Administrative\",\n        \"code\": \"ADMIN\",\n        \"hierarchy_level\": 1,\n        \"parent_type_id\": null,\n        \"childTypes\": [\n            {\n                \"id\": 2,\n                \"name_ar\": \"فرعي\",\n                \"name_en\": \"Sub\",\n                \"hierarchy_level\": 2,\n                \"parent_type_id\": 1,\n                \"childTypes\": []\n            }\n        ]\n    }\n]"
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
+

@@ -1,0 +1,1138 @@
+{
+	"info": {
+		"_postman_id": "office-api-collection",
+		"name": "Office API",
+		"description": "Complete API documentation for Office management endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get All Offices",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/offices",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"offices"
+					]
+				},
+				"description": "Retrieve all offices with their department and manager relationships. Offices are ordered by name."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/offices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"department_id\": 1,\n        \"name\": \"Main Office\",\n        \"code\": \"MO-001\",\n        \"location\": \"Downtown\",\n        \"building\": \"Tower A\",\n        \"floor\": \"5th Floor\",\n        \"capacity\": 50,\n        \"manager_id\": 1,\n        \"status\": \"active\",\n        \"phone\": \"+1234567890\",\n        \"email\": \"office@example.com\",\n        \"description\": \"Main office location\",\n        \"department\": {\n            \"id\": 1,\n            \"name\": \"IT Department\"\n        },\n        \"manager\": {\n            \"id\": 1,\n            \"first_name\": \"John\",\n            \"last_name\": \"Doe\"\n        }\n    }\n]"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/offices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to retrieve offices. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Office by ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/offices/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"offices",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Office ID"
+						}
+					]
+				},
+				"description": "Retrieve a specific office by ID with all relationships loaded (department, manager, employee positions with employees, services, and service records)."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/offices/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"department_id\": 1,\n    \"name\": \"Main Office\",\n    \"code\": \"MO-001\",\n    \"location\": \"Downtown\",\n    \"building\": \"Tower A\",\n    \"floor\": \"5th Floor\",\n    \"capacity\": 50,\n    \"manager_id\": 1,\n    \"status\": \"active\",\n    \"phone\": \"+1234567890\",\n    \"email\": \"office@example.com\",\n    \"description\": \"Main office location\",\n    \"department\": {\n        \"id\": 1,\n        \"name\": \"IT Department\"\n    },\n    \"manager\": {\n        \"id\": 1,\n        \"first_name\": \"John\",\n        \"last_name\": \"Doe\"\n    },\n    \"employee_positions\": [\n        {\n            \"id\": 1,\n            \"employee_id\": 1,\n            \"office_id\": 1,\n            \"is_current\": true,\n            \"employee\": {\n                \"id\": 1,\n                \"first_name\": \"Jane\",\n                \"last_name\": \"Smith\"\n            }\n        }\n    ],\n    \"services\": [],\n    \"service_records\": []\n}"
+				},
+				{
+					"name": "Error - Office Not Found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/offices/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\Office] 999\"\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/offices/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to retrieve office. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Create Office",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"department_id\": 1,\n    \"name\": \"Main Office\",\n    \"code\": \"MO-001\",\n    \"location\": \"Downtown\",\n    \"building\": \"Tower A\",\n    \"floor\": \"5th Floor\",\n    \"capacity\": 50,\n    \"manager_id\": 1,\n    \"status\": \"active\",\n    \"phone\": \"+1234567890\",\n    \"email\": \"office@example.com\",\n    \"description\": \"Main office location\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/offices",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"offices"
+					]
+				},
+				"description": "Create a new office.\n\n**Required Fields:**\n- `department_id` (integer, must exist in departments table)\n- `name` (string, max 255 characters)\n- `location` (string, max 255 characters)\n\n**Optional Fields:**\n- `code` (string, max 255, must be unique)\n- `building` (string, max 255)\n- `floor` (string, max 255)\n- `capacity` (integer, minimum 0)\n- `manager_id` (integer, must exist in employees table)\n- `status` (enum: active, inactive, closed, defaults to 'active')\n- `phone` (string, max 255)\n- `email` (email, max 255)\n- `description` (string)\n\n**Note:** The department must exist and not be soft-deleted. If manager_id is provided, the employee must exist."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"department_id\": 1,\n    \"name\": \"Main Office\",\n    \"location\": \"Downtown\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/offices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"department_id\": 1,\n    \"name\": \"Main Office\",\n    \"code\": null,\n    \"location\": \"Downtown\",\n    \"building\": null,\n    \"floor\": null,\n    \"capacity\": null,\n    \"manager_id\": null,\n    \"status\": \"active\",\n    \"phone\": null,\n    \"email\": null,\n    \"description\": null,\n    \"department\": {\n        \"id\": 1,\n        \"name\": \"IT Department\"\n    },\n    \"manager\": null\n}"
+				},
+				{
+					"name": "Validation Error - Missing Required Fields",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Main Office\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/offices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"department_id\": [\n            \"Department is required.\"\n        ],\n        \"location\": [\n            \"Office location is required.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Invalid Department",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"department_id\": 999,\n    \"name\": \"Main Office\",\n    \"location\": \"Downtown\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/offices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"department_id\": [\n            \"The selected department does not exist.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Duplicate Code",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"department_id\": 1,\n    \"name\": \"Main Office\",\n    \"code\": \"MO-001\",\n    \"location\": \"Downtown\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/offices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"code\": [\n            \"The office code has already been taken.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Invalid Manager",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"department_id\": 1,\n    \"name\": \"Main Office\",\n    \"location\": \"Downtown\",\n    \"manager_id\": 999\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/offices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"manager_id\": [\n            \"The selected manager does not exist.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Invalid Status",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"department_id\": 1,\n    \"name\": \"Main Office\",\n    \"location\": \"Downtown\",\n    \"status\": \"invalid_status\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/offices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"status\": [\n            \"Status must be one of: active, inactive, closed.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Invalid Email",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"department_id\": 1,\n    \"name\": \"Main Office\",\n    \"location\": \"Downtown\",\n    \"email\": \"invalid-email\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/offices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"email\": [\n            \"Email must be a valid email address.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Negative Capacity",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"department_id\": 1,\n    \"name\": \"Main Office\",\n    \"location\": \"Downtown\",\n    \"capacity\": -10\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/offices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"capacity\": [\n            \"Capacity must be a positive number.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"department_id\": 1,\n    \"name\": \"Main Office\",\n    \"location\": \"Downtown\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/offices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to create office. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Office",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Updated Office Name\",\n    \"status\": \"inactive\",\n    \"capacity\": 75\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/offices/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"offices",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Office ID"
+						}
+					]
+				},
+				"description": "Update an existing office. Only include fields that need to be updated.\n\n**Optional Fields:**\n- `department_id` (integer, must exist in departments table)\n- `name` (string, max 255 characters)\n- `code` (string, max 255, must be unique)\n- `location` (string, max 255 characters)\n- `building` (string, max 255)\n- `floor` (string, max 255)\n- `capacity` (integer, minimum 0)\n- `manager_id` (integer, must exist in employees table)\n- `status` (enum: active, inactive, closed)\n- `phone` (string, max 255)\n- `email` (email, max 255)\n- `description` (string)\n\n**Note:** All fields are optional. Only provided fields will be updated."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Office Name\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/offices/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"department_id\": 1,\n    \"name\": \"Updated Office Name\",\n    \"code\": \"MO-001\",\n    \"location\": \"Downtown\",\n    \"building\": \"Tower A\",\n    \"floor\": \"5th Floor\",\n    \"capacity\": 50,\n    \"manager_id\": 1,\n    \"status\": \"active\",\n    \"phone\": \"+1234567890\",\n    \"email\": \"office@example.com\",\n    \"description\": \"Main office location\",\n    \"department\": {\n        \"id\": 1,\n        \"name\": \"IT Department\"\n    },\n    \"manager\": {\n        \"id\": 1,\n        \"first_name\": \"John\",\n        \"last_name\": \"Doe\"\n    }\n}"
+				},
+				{
+					"name": "Error - Office Not Found",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Office Name\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/offices/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\Office] 999\"\n}"
+				},
+				{
+					"name": "Validation Error - Duplicate Code",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"code\": \"MO-001\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/offices/2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"2"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"code\": [\n            \"The office code has already been taken.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Office Name\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/offices/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to update office. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Delete Office",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/offices/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"offices",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Office ID"
+						}
+					]
+				},
+				"description": "Delete (soft delete) an office by ID.\n\n**Note:** The office cannot be deleted if it has active employee assignments. You must reassign or deactivate employees before deleting the office."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/offices/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"Office deleted successfully\"\n}"
+				},
+				{
+					"name": "Error - Office Not Found",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/offices/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\Office] 999\"\n}"
+				},
+				{
+					"name": "Error - Has Active Assignments",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/offices/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"1"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Cannot delete office\",\n    \"message\": \"This office has active employee assignments. Please reassign or deactivate employees before deleting the office.\",\n    \"active_assignments_count\": 5\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/offices/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to delete office. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Offices by Department",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/offices/department/:departmentId",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"offices",
+						"department",
+						":departmentId"
+					],
+					"variable": [
+						{
+							"key": "departmentId",
+							"value": "1",
+							"description": "Department ID"
+						}
+					]
+				},
+				"description": "Retrieve all offices for a specific department. Offices are ordered by name.\n\n**Note:** The department must exist. Returns 404 if department is not found."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/offices/department/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"department",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"department_id\": 1,\n        \"name\": \"Main Office\",\n        \"code\": \"MO-001\",\n        \"location\": \"Downtown\",\n        \"building\": \"Tower A\",\n        \"floor\": \"5th Floor\",\n        \"capacity\": 50,\n        \"manager_id\": 1,\n        \"status\": \"active\",\n        \"phone\": \"+1234567890\",\n        \"email\": \"office@example.com\",\n        \"description\": \"Main office location\",\n        \"manager\": {\n            \"id\": 1,\n            \"first_name\": \"John\",\n            \"last_name\": \"Doe\"\n        }\n    },\n    {\n        \"id\": 2,\n        \"department_id\": 1,\n        \"name\": \"Branch Office\",\n        \"code\": \"BO-001\",\n        \"location\": \"Uptown\",\n        \"building\": null,\n        \"floor\": null,\n        \"capacity\": 30,\n        \"manager_id\": null,\n        \"status\": \"active\",\n        \"phone\": null,\n        \"email\": null,\n        \"description\": null,\n        \"manager\": null\n    }\n]"
+				},
+				{
+					"name": "Error - Invalid Department ID",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/offices/department/0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"department",
+								"0"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"department_id\": [\n            \"Department ID must be a positive integer.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error - Department Not Found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/offices/department/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"department",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Department not found\"\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/offices/department/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"offices",
+								"department",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to retrieve offices by department. Database error occurred.\"\n}"
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
+

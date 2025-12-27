@@ -1,0 +1,1296 @@
+{
+	"info": {
+		"_postman_id": "employee-position-api-collection",
+		"name": "Employee Position API",
+		"description": "Complete API documentation for Employee Position assignment management endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get All Employee Positions",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/employee-positions?employee_id=1&position_id=1&is_current=true",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"employee-positions"
+					],
+					"query": [
+						{
+							"key": "employee_id",
+							"value": "1",
+							"description": "Filter by employee ID",
+							"disabled": true
+						},
+						{
+							"key": "position_id",
+							"value": "1",
+							"description": "Filter by position ID",
+							"disabled": true
+						},
+						{
+							"key": "office_id",
+							"value": "1",
+							"description": "Filter by office ID",
+							"disabled": true
+						},
+						{
+							"key": "assignment_type_id",
+							"value": "1",
+							"description": "Filter by assignment type ID",
+							"disabled": true
+						},
+						{
+							"key": "is_current",
+							"value": "true",
+							"description": "Filter by current status (true/false)",
+							"disabled": true
+						},
+						{
+							"key": "is_primary",
+							"value": "true",
+							"description": "Filter by primary status (true/false)",
+							"disabled": true
+						}
+					]
+				},
+				"description": "Retrieve all employee position assignments with their relationships. Supports filtering by employee, position, office, assignment type, current status, and primary status. Results are ordered by start_date descending."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"employee_id\": 1,\n        \"position_id\": 1,\n        \"office_id\": 1,\n        \"assignment_type_id\": 1,\n        \"is_current\": true,\n        \"is_primary\": true,\n        \"start_date\": \"2025-01-01\",\n        \"end_date\": null,\n        \"document_number\": \"DOC-001\",\n        \"document_type\": \"Appointment Letter\",\n        \"issuance_date\": \"2025-01-01\",\n        \"effective_date\": \"2025-01-01\",\n        \"title_override\": null,\n        \"notes\": \"Initial assignment\",\n        \"employee\": {\n            \"id\": 1,\n            \"first_name\": \"John\",\n            \"last_name\": \"Doe\"\n        },\n        \"position\": {\n            \"id\": 1,\n            \"name\": \"Software Engineer\"\n        },\n        \"office\": {\n            \"id\": 1,\n            \"name\": \"Main Office\"\n        },\n        \"assignmentType\": {\n            \"id\": 1,\n            \"name\": \"Permanent\"\n        }\n    }\n]"
+				},
+				{
+					"name": "Error - Invalid Filter",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions?employee_id=999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions"
+							],
+							"query": [
+								{
+									"key": "employee_id",
+									"value": "999"
+								}
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"employee_id\": [\n            \"The selected employee id is invalid.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to retrieve employee positions. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Employee Position by ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/employee-positions/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"employee-positions",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Employee Position ID"
+						}
+					]
+				},
+				"description": "Retrieve a specific employee position assignment by ID with all relationships loaded (employee, position, office, assignment type)."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"employee_id\": 1,\n    \"position_id\": 1,\n    \"office_id\": 1,\n    \"assignment_type_id\": 1,\n    \"is_current\": true,\n    \"is_primary\": true,\n    \"start_date\": \"2025-01-01\",\n    \"end_date\": null,\n    \"document_number\": \"DOC-001\",\n    \"document_type\": \"Appointment Letter\",\n    \"issuance_date\": \"2025-01-01\",\n    \"effective_date\": \"2025-01-01\",\n    \"title_override\": null,\n    \"notes\": \"Initial assignment\",\n    \"employee\": {\n        \"id\": 1,\n        \"first_name\": \"John\",\n        \"last_name\": \"Doe\"\n    },\n    \"position\": {\n        \"id\": 1,\n        \"name\": \"Software Engineer\"\n    },\n    \"office\": {\n        \"id\": 1,\n        \"name\": \"Main Office\"\n    },\n    \"assignmentType\": {\n        \"id\": 1,\n        \"name\": \"Permanent\"\n    }\n}"
+				},
+				{
+					"name": "Error - Not Found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\EmployeePosition] 999\"\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to retrieve employee position. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Create Employee Position",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"employee_id\": 1,\n    \"position_id\": 1,\n    \"office_id\": 1,\n    \"assignment_type_id\": 1,\n    \"is_current\": true,\n    \"is_primary\": true,\n    \"start_date\": \"2025-01-01\",\n    \"end_date\": null,\n    \"document_number\": \"DOC-001\",\n    \"document_type\": \"Appointment Letter\",\n    \"issuance_date\": \"2025-01-01\",\n    \"effective_date\": \"2025-01-01\",\n    \"title_override\": \"Senior Software Engineer\",\n    \"notes\": \"Initial assignment\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/employee-positions",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"employee-positions"
+					]
+				},
+				"description": "Create a new employee position assignment.\n\n**Required Fields:**\n- `employee_id` (integer, must exist in employees table)\n- `assignment_type_id` (integer, must exist in assignment_types table)\n\n**Optional Fields:**\n- `position_id` (integer, nullable, must exist in positions table)\n- `office_id` (integer, nullable, must exist in offices table)\n- `is_current` (boolean, defaults to true)\n- `is_primary` (boolean, defaults to true)\n- `start_date` (date, nullable)\n- `end_date` (date, nullable, must be after or equal to start_date)\n- `document_number` (string, max 255)\n- `document_type` (string, max 255)\n- `issuance_date` (date, nullable)\n- `effective_date` (date, nullable)\n- `title_override` (string, max 255, nullable)\n- `notes` (string, nullable)\n\n**Note:** Position and office are optional. If not provided, defaults will be set for is_current and is_primary (both true)."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"assignment_type_id\": 1,\n    \"start_date\": \"2025-01-01\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"employee_id\": 1,\n    \"position_id\": null,\n    \"office_id\": null,\n    \"assignment_type_id\": 1,\n    \"is_current\": true,\n    \"is_primary\": true,\n    \"start_date\": \"2025-01-01\",\n    \"end_date\": null,\n    \"document_number\": null,\n    \"document_type\": null,\n    \"issuance_date\": null,\n    \"effective_date\": null,\n    \"title_override\": null,\n    \"notes\": null,\n    \"employee\": {\n        \"id\": 1,\n        \"first_name\": \"John\",\n        \"last_name\": \"Doe\"\n    },\n    \"position\": null,\n    \"office\": null,\n    \"assignmentType\": {\n        \"id\": 1,\n        \"name\": \"Permanent\"\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Missing Required Fields",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"position_id\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"employee_id\": [\n            \"Employee is required.\"\n        ],\n        \"assignment_type_id\": [\n            \"Assignment type is required.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Invalid Employee",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 999,\n    \"assignment_type_id\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"employee_id\": [\n            \"The selected employee does not exist.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Invalid Date Range",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"assignment_type_id\": 1,\n    \"start_date\": \"2025-12-01\",\n    \"end_date\": \"2025-01-01\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"end_date\": [\n            \"End date must be after or equal to start date.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Title Override Too Long",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"assignment_type_id\": 1,\n    \"title_override\": \"This is a very long title override that exceeds the maximum allowed length of 255 characters and should trigger a validation error when submitted to the API endpoint for creating employee positions in the system. This title is intentionally too long to test the validation rules.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"title_override\": [\n            \"Title override must not exceed 255 characters.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"assignment_type_id\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to create employee position. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Employee Position",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"is_current\": false,\n    \"end_date\": \"2025-12-31\",\n    \"notes\": \"Assignment ended\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/employee-positions/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"employee-positions",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Employee Position ID"
+						}
+					]
+				},
+				"description": "Update an existing employee position assignment. Only include fields that need to be updated.\n\n**Optional Fields:**\n- `employee_id` (integer, must exist in employees table)\n- `position_id` (integer, nullable, must exist in positions table)\n- `office_id` (integer, nullable, must exist in offices table)\n- `assignment_type_id` (integer, must exist in assignment_types table)\n- `is_current` (boolean)\n- `is_primary` (boolean)\n- `start_date` (date, nullable)\n- `end_date` (date, nullable, must be after or equal to start_date)\n- `document_number` (string, max 255)\n- `document_type` (string, max 255)\n- `issuance_date` (date, nullable)\n- `effective_date` (date, nullable)\n- `title_override` (string, max 255, nullable)\n- `notes` (string, nullable)\n\n**Note:** All fields are optional. Only provided fields will be updated."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"is_current\": false,\n    \"end_date\": \"2025-12-31\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"employee_id\": 1,\n    \"position_id\": 1,\n    \"office_id\": 1,\n    \"assignment_type_id\": 1,\n    \"is_current\": false,\n    \"is_primary\": true,\n    \"start_date\": \"2025-01-01\",\n    \"end_date\": \"2025-12-31\",\n    \"document_number\": \"DOC-001\",\n    \"document_type\": \"Appointment Letter\",\n    \"issuance_date\": \"2025-01-01\",\n    \"effective_date\": \"2025-01-01\",\n    \"title_override\": null,\n    \"notes\": \"Assignment ended\",\n    \"employee\": {\n        \"id\": 1,\n        \"first_name\": \"John\",\n        \"last_name\": \"Doe\"\n    },\n    \"position\": {\n        \"id\": 1,\n        \"name\": \"Software Engineer\"\n    },\n    \"office\": {\n        \"id\": 1,\n        \"name\": \"Main Office\"\n    },\n    \"assignmentType\": {\n        \"id\": 1,\n        \"name\": \"Permanent\"\n    }\n}"
+				},
+				{
+					"name": "Error - Not Found",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"is_current\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\EmployeePosition] 999\"\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"is_current\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to update employee position. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Delete Employee Position",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/employee-positions/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"employee-positions",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Employee Position ID"
+						}
+					]
+				},
+				"description": "Delete (soft delete) an employee position assignment by ID."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"Employee position deleted successfully\"\n}"
+				},
+				{
+					"name": "Error - Not Found",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\EmployeePosition] 999\"\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to delete employee position. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Current Employee Positions",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/employee-positions/current/all?employee_id=1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"employee-positions",
+						"current",
+						"all"
+					],
+					"query": [
+						{
+							"key": "employee_id",
+							"value": "1",
+							"description": "Filter by employee ID (optional)",
+							"disabled": true
+						}
+					]
+				},
+				"description": "Retrieve all current employee position assignments. Current positions are those with is_current = true and either no end_date or end_date in the future.\n\n**Optional Query Parameters:**\n- `employee_id` (integer, must exist in employees table) - Filter by specific employee"
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/current/all",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"current",
+								"all"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"employee_id\": 1,\n        \"position_id\": 1,\n        \"office_id\": 1,\n        \"assignment_type_id\": 1,\n        \"is_current\": true,\n        \"is_primary\": true,\n        \"start_date\": \"2025-01-01\",\n        \"end_date\": null,\n        \"employee\": {\n            \"id\": 1,\n            \"first_name\": \"John\",\n            \"last_name\": \"Doe\"\n        },\n        \"position\": {\n            \"id\": 1,\n            \"name\": \"Software Engineer\"\n        },\n        \"office\": {\n            \"id\": 1,\n            \"name\": \"Main Office\"\n        },\n        \"assignmentType\": {\n            \"id\": 1,\n            \"name\": \"Permanent\"\n        }\n    }\n]"
+				},
+				{
+					"name": "Error - Invalid Employee ID",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/current/all?employee_id=999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"current",
+								"all"
+							],
+							"query": [
+								{
+									"key": "employee_id",
+									"value": "999"
+								}
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"employee_id\": [\n            \"The selected employee id is invalid.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/current/all",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"current",
+								"all"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to retrieve current employee positions. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Employee Positions by Employee",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/employee-positions/employee/:employeeId",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"employee-positions",
+						"employee",
+						":employeeId"
+					],
+					"variable": [
+						{
+							"key": "employeeId",
+							"value": "1",
+							"description": "Employee ID"
+						}
+					]
+				},
+				"description": "Retrieve all position assignments for a specific employee. Results are ordered by start_date descending.\n\n**Note:** The employee must exist. Returns 404 if employee is not found."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/employee/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"employee_id\": 1,\n        \"position_id\": 1,\n        \"office_id\": 1,\n        \"assignment_type_id\": 1,\n        \"is_current\": true,\n        \"is_primary\": true,\n        \"start_date\": \"2025-01-01\",\n        \"end_date\": null,\n        \"position\": {\n            \"id\": 1,\n            \"name\": \"Software Engineer\"\n        },\n        \"office\": {\n            \"id\": 1,\n            \"name\": \"Main Office\"\n        },\n        \"assignmentType\": {\n            \"id\": 1,\n            \"name\": \"Permanent\"\n        }\n    }\n]"
+				},
+				{
+					"name": "Error - Invalid Employee ID",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/employee/0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"employee",
+								"0"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"employee_id\": [\n            \"Employee ID must be a positive integer.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error - Employee Not Found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/employee/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"employee",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Employee not found\"\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/employee/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to retrieve employee positions by employee. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Employee Positions by Position",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/employee-positions/position/:positionId",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"employee-positions",
+						"position",
+						":positionId"
+					],
+					"variable": [
+						{
+							"key": "positionId",
+							"value": "1",
+							"description": "Position ID"
+						}
+					]
+				},
+				"description": "Retrieve all employee assignments for a specific position. Results are ordered by start_date descending.\n\n**Note:** The position must exist. Returns 404 if position is not found."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/position/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"position",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"employee_id\": 1,\n        \"position_id\": 1,\n        \"office_id\": 1,\n        \"assignment_type_id\": 1,\n        \"is_current\": true,\n        \"is_primary\": true,\n        \"start_date\": \"2025-01-01\",\n        \"end_date\": null,\n        \"employee\": {\n            \"id\": 1,\n            \"first_name\": \"John\",\n            \"last_name\": \"Doe\"\n        },\n        \"office\": {\n            \"id\": 1,\n            \"name\": \"Main Office\"\n        },\n        \"assignmentType\": {\n            \"id\": 1,\n            \"name\": \"Permanent\"\n        }\n    }\n]"
+				},
+				{
+					"name": "Error - Invalid Position ID",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/position/0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"position",
+								"0"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"position_id\": [\n            \"Position ID must be a positive integer.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error - Position Not Found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/position/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"position",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Position not found\"\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/employee-positions/position/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"employee-positions",
+								"position",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to retrieve employee positions by position. Database error occurred.\"\n}"
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
+

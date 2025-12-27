@@ -1,0 +1,905 @@
+{
+	"info": {
+		"_postman_id": "assignment-type-api-collection",
+		"name": "Assignment Type API",
+		"description": "Complete API documentation for Assignment Type management endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get All Assignment Types",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/assignment-types",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"assignment-types"
+					]
+				},
+				"description": "Retrieve all assignment types ordered by name."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Permanent Employee\",\n        \"code\": \"PERM\",\n        \"has_insurance\": true,\n        \"can_get_promoted\": true,\n        \"is_compensated\": true,\n        \"is_active\": true,\n        \"min_months_for_promotion\": 12,\n        \"description\": \"Full-time permanent employee with all benefits\"\n    },\n    {\n        \"id\": 2,\n        \"name\": \"Contractor\",\n        \"code\": \"CONT\",\n        \"has_insurance\": false,\n        \"can_get_promoted\": false,\n        \"is_compensated\": true,\n        \"is_active\": true,\n        \"min_months_for_promotion\": null,\n        \"description\": \"Contract-based assignment\"\n    }\n]"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to retrieve assignment types. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Assignment Type by ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/assignment-types/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"assignment-types",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Assignment Type ID"
+						}
+					]
+				},
+				"description": "Retrieve a specific assignment type by ID with all relationships loaded (employee positions with employees and positions, leave type rules with leave types)."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"name\": \"Permanent Employee\",\n    \"code\": \"PERM\",\n    \"has_insurance\": true,\n    \"can_get_promoted\": true,\n    \"is_compensated\": true,\n    \"is_active\": true,\n    \"min_months_for_promotion\": 12,\n    \"description\": \"Full-time permanent employee with all benefits\",\n    \"employee_positions\": [\n        {\n            \"id\": 1,\n            \"employee_id\": 1,\n            \"position_id\": 1,\n            \"employee\": {\n                \"id\": 1,\n                \"first_name\": \"John\",\n                \"last_name\": \"Doe\"\n            },\n            \"position\": {\n                \"id\": 1,\n                \"name\": \"Software Engineer\"\n            }\n        }\n    ],\n    \"leave_type_rules\": [\n        {\n            \"id\": 1,\n            \"leave_type_id\": 1,\n            \"annual_quota_days\": 21,\n            \"leaveType\": {\n                \"id\": 1,\n                \"name\": \"Annual Leave\"\n            }\n        }\n    ]\n}"
+				},
+				{
+					"name": "Error - Assignment Type Not Found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\AssignmentType] 999\"\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to retrieve assignment type. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Create Assignment Type",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Permanent Employee\",\n    \"code\": \"PERM\",\n    \"has_insurance\": true,\n    \"can_get_promoted\": true,\n    \"is_compensated\": true,\n    \"is_active\": true,\n    \"min_months_for_promotion\": 12,\n    \"description\": \"Full-time permanent employee with all benefits\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/assignment-types",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"assignment-types"
+					]
+				},
+				"description": "Create a new assignment type.\n\n**Required Fields:**\n- `name` (string, max 255, must be unique)\n- `code` (string, max 255, must be unique)\n\n**Optional Fields:**\n- `has_insurance` (boolean, defaults to false)\n- `can_get_promoted` (boolean, defaults to false)\n- `is_compensated` (boolean, defaults to false)\n- `is_active` (boolean, defaults to true)\n- `min_months_for_promotion` (integer, minimum 0, nullable)\n- `description` (string, nullable)\n\n**Note:** Boolean fields will default to their specified values if not provided."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Permanent Employee\",\n    \"code\": \"PERM\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"name\": \"Permanent Employee\",\n    \"code\": \"PERM\",\n    \"has_insurance\": false,\n    \"can_get_promoted\": false,\n    \"is_compensated\": false,\n    \"is_active\": true,\n    \"min_months_for_promotion\": null,\n    \"description\": null\n}"
+				},
+				{
+					"name": "Validation Error - Missing Required Fields",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Permanent Employee\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"code\": [\n            \"Assignment type code is required.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Duplicate Name",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Permanent Employee\",\n    \"code\": \"PERM2\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"name\": [\n            \"The assignment type name has already been taken.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Duplicate Code",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"New Permanent Employee\",\n    \"code\": \"PERM\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"code\": [\n            \"The assignment type code has already been taken.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Invalid Boolean",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Permanent Employee\",\n    \"code\": \"PERM\",\n    \"has_insurance\": \"yes\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"has_insurance\": [\n            \"Has insurance must be true or false.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Validation Error - Negative Min Months",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Permanent Employee\",\n    \"code\": \"PERM\",\n    \"min_months_for_promotion\": -5\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"min_months_for_promotion\": [\n            \"Minimum months for promotion must be a positive number.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Permanent Employee\",\n    \"code\": \"PERM\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to create assignment type. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Assignment Type",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"is_active\": false,\n    \"description\": \"This assignment type is no longer in use\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/assignment-types/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"assignment-types",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Assignment Type ID"
+						}
+					]
+				},
+				"description": "Update an existing assignment type. Only include fields that need to be updated.\n\n**Optional Fields:**\n- `name` (string, max 255, must be unique)\n- `code` (string, max 255, must be unique)\n- `has_insurance` (boolean)\n- `can_get_promoted` (boolean)\n- `is_compensated` (boolean)\n- `is_active` (boolean)\n- `min_months_for_promotion` (integer, minimum 0, nullable)\n- `description` (string, nullable)\n\n**Note:** All fields are optional. Only provided fields will be updated."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"is_active\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"name\": \"Permanent Employee\",\n    \"code\": \"PERM\",\n    \"has_insurance\": true,\n    \"can_get_promoted\": true,\n    \"is_compensated\": true,\n    \"is_active\": false,\n    \"min_months_for_promotion\": 12,\n    \"description\": \"Full-time permanent employee with all benefits\"\n}"
+				},
+				{
+					"name": "Error - Assignment Type Not Found",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"is_active\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\AssignmentType] 999\"\n}"
+				},
+				{
+					"name": "Validation Error - Duplicate Code",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"code\": \"CONT\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types",
+								"1"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"code\": [\n            \"The assignment type code has already been taken.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"is_active\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to update assignment type. Database error occurred.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Delete Assignment Type",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/assignment-types/:id",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"assignment-types",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "1",
+							"description": "Assignment Type ID"
+						}
+					]
+				},
+				"description": "Delete an assignment type by ID.\n\n**Note:** The assignment type cannot be deleted if it has active employee position assignments. You must reassign or deactivate employees before deleting the assignment type."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"Assignment type deleted successfully\"\n}"
+				},
+				{
+					"name": "Error - Assignment Type Not Found",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\AssignmentType] 999\"\n}"
+				},
+				{
+					"name": "Error - Has Active Assignments",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types",
+								"1"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Cannot delete assignment type\",\n    \"message\": \"This assignment type has active employee assignments. Please reassign or deactivate employees before deleting the assignment type.\",\n    \"active_assignments_count\": 5\n}"
+				},
+				{
+					"name": "Error - Database Error",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/assignment-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"assignment-types",
+								"1"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Failed to delete assignment type. Database error occurred.\"\n}"
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
+

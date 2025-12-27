@@ -1,0 +1,846 @@
+{
+	"info": {
+		"_postman_id": "leave-request-api-collection",
+		"name": "Leave Request API",
+		"description": "Complete API documentation for Leave Request management endpoints. This collection includes all CRUD operations for managing leave requests in the HR Management System, including approval and rejection workflows.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "leave-request-api"
+	},
+	"item": [
+		{
+			"name": "List All Leave Requests",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/leave-requests?employee_id=&status=&leave_type_id=",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"leave-requests"
+					],
+					"query": [
+						{
+							"key": "employee_id",
+							"value": "",
+							"description": "Filter by employee ID (optional)",
+							"disabled": true
+						},
+						{
+							"key": "status",
+							"value": "",
+							"description": "Filter by status: pending, approved, rejected, cancelled (optional)",
+							"disabled": true
+						},
+						{
+							"key": "leave_type_id",
+							"value": "",
+							"description": "Filter by leave type ID (optional)",
+							"disabled": true
+						}
+					]
+				},
+				"description": "Retrieve a list of all leave requests with optional filters. Results are ordered by start_date (newest first). Includes employee, leaveType, and approver relationships."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"employee_id\": 1,\n        \"leave_type_id\": 1,\n        \"start_date\": \"2024-01-15\",\n        \"end_date\": \"2024-01-20\",\n        \"start_time\": \"09:00:00\",\n        \"end_time\": \"17:00:00\",\n        \"days_count\": 5,\n        \"reason\": \"Family vacation\",\n        \"document_path\": null,\n        \"status\": \"pending\",\n        \"approved_by\": null,\n        \"approved_at\": null,\n        \"attachment\": null,\n        \"created_at\": \"2024-01-10T10:00:00.000000Z\",\n        \"updated_at\": \"2024-01-10T10:00:00.000000Z\",\n        \"employee\": {\n            \"id\": 1,\n            \"first_name\": \"John\",\n            \"last_name\": \"Doe\"\n        },\n        \"leaveType\": {\n            \"id\": 1,\n            \"name\": \"Annual Leave\",\n            \"name_ar\": \"إجازة سنوية\"\n        },\n        \"approver\": null\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Get Leave Requests by Employee",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/leave-requests/employee/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"leave-requests",
+						"employee",
+						"1"
+					]
+				},
+				"description": "Retrieve all leave requests for a specific employee. Results are ordered by start_date (newest first). Includes leaveType and approver relationships."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests/employee/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests",
+								"employee",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "[\n    {\n        \"id\": 1,\n        \"employee_id\": 1,\n        \"leave_type_id\": 1,\n        \"start_date\": \"2024-01-15\",\n        \"end_date\": \"2024-01-20\",\n        \"days_count\": 5,\n        \"status\": \"pending\",\n        \"leaveType\": {\n            \"id\": 1,\n            \"name\": \"Annual Leave\"\n        },\n        \"approver\": null\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Get Single Leave Request",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/leave-requests/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"leave-requests",
+						"1"
+					]
+				},
+				"description": "Retrieve a specific leave request by ID. Includes employee, leaveType, and approver relationships."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"employee_id\": 1,\n    \"leave_type_id\": 1,\n    \"start_date\": \"2024-01-15\",\n    \"end_date\": \"2024-01-20\",\n    \"start_time\": \"09:00:00\",\n    \"end_time\": \"17:00:00\",\n    \"days_count\": 5,\n    \"reason\": \"Family vacation\",\n    \"document_path\": null,\n    \"status\": \"pending\",\n    \"approved_by\": null,\n    \"approved_at\": null,\n    \"attachment\": null,\n    \"created_at\": \"2024-01-10T10:00:00.000000Z\",\n    \"updated_at\": \"2024-01-10T10:00:00.000000Z\",\n    \"employee\": {\n        \"id\": 1,\n        \"first_name\": \"John\",\n        \"last_name\": \"Doe\",\n        \"email\": \"john.doe@example.com\"\n    },\n    \"leaveType\": {\n        \"id\": 1,\n        \"name\": \"Annual Leave\",\n        \"name_ar\": \"إجازة سنوية\"\n    },\n    \"approver\": null\n}"
+				},
+				{
+					"name": "Not Found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests/999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\LeaveRequest] 999\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Create Leave Request",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"employee_id\": 1,\n    \"leave_type_id\": 1,\n    \"start_date\": \"2024-02-01\",\n    \"end_date\": \"2024-02-05\",\n    \"start_time\": \"09:00:00\",\n    \"end_time\": \"17:00:00\",\n    \"days_count\": 5,\n    \"reason\": \"Personal leave for family event\",\n    \"document_path\": \"/uploads/leave-docs/doc123.pdf\",\n    \"attachment\": \"doc123.pdf\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/leave-requests",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"leave-requests"
+					]
+				},
+				"description": "Create a new leave request. Required fields: employee_id, leave_type_id, start_date, end_date. Optional fields: start_time, end_time, days_count, reason, document_path, attachment."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"leave_type_id\": 1,\n    \"start_date\": \"2024-02-01\",\n    \"end_date\": \"2024-02-05\",\n    \"days_count\": 5,\n    \"reason\": \"Personal leave\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"employee_id\": 1,\n    \"leave_type_id\": 1,\n    \"start_date\": \"2024-02-01\",\n    \"end_date\": \"2024-02-05\",\n    \"start_time\": \"09:00:00\",\n    \"end_time\": \"17:00:00\",\n    \"days_count\": 5,\n    \"reason\": \"Personal leave for family event\",\n    \"document_path\": \"/uploads/leave-docs/doc123.pdf\",\n    \"status\": \"pending\",\n    \"approved_by\": null,\n    \"approved_at\": null,\n    \"attachment\": \"doc123.pdf\",\n    \"created_at\": \"2024-01-15T10:00:00.000000Z\",\n    \"updated_at\": \"2024-01-15T10:00:00.000000Z\",\n    \"employee\": {\n        \"id\": 1,\n        \"first_name\": \"John\",\n        \"last_name\": \"Doe\"\n    },\n    \"leaveType\": {\n        \"id\": 1,\n        \"name\": \"Annual Leave\"\n    },\n    \"approver\": null\n}"
+				},
+				{
+					"name": "Validation Error",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"start_date\": \"2024-02-01\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"leave_type_id\": [\n            \"The leave type id field is required.\"\n        ],\n        \"end_date\": [\n            \"The end date field is required.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Date Validation Error",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employee_id\": 1,\n    \"leave_type_id\": 1,\n    \"start_date\": \"2024-02-05\",\n    \"end_date\": \"2024-02-01\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"end_date\": [\n            \"The end date must be a date after or equal to start date.\"\n        ]\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Leave Request",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"start_date\": \"2024-02-02\",\n    \"end_date\": \"2024-02-06\",\n    \"days_count\": 4,\n    \"reason\": \"Updated reason for leave request\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/leave-requests/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"leave-requests",
+						"1"
+					]
+				},
+				"description": "Update an existing leave request. Only provided fields will be updated. If status is changed to 'approved', approved_at will be automatically set. Note: Balance update is handled by LeaveRequest model events."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"days_count\": 4,\n    \"reason\": \"Updated reason\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"employee_id\": 1,\n    \"leave_type_id\": 1,\n    \"start_date\": \"2024-02-02\",\n    \"end_date\": \"2024-02-06\",\n    \"days_count\": 4,\n    \"reason\": \"Updated reason for leave request\",\n    \"status\": \"pending\",\n    \"employee\": {\n        \"id\": 1,\n        \"first_name\": \"John\",\n        \"last_name\": \"Doe\"\n    },\n    \"leaveType\": {\n        \"id\": 1,\n        \"name\": \"Annual Leave\"\n    },\n    \"approver\": null\n}"
+				},
+				{
+					"name": "Validation Error",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"end_date\": \"2024-01-01\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests",
+								"1"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"end_date\": [\n            \"The end date must be a date after or equal to start date.\"\n        ]\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Approve Leave Request",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"approved_by\": 1\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/leave-requests/1/approve",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"leave-requests",
+						"1",
+						"approve"
+					]
+				},
+				"description": "Approve a leave request. This will:\n1. Check if the leave type affects balance\n2. Verify sufficient leave balance is available\n3. Update status to 'approved'\n4. Set approved_by and approved_at\n5. Trigger model events to update employee leave balance\n\nIf insufficient balance, returns 422 with balance details."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"approved_by\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests/1/approve",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests",
+								"1",
+								"approve"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"employee_id\": 1,\n    \"leave_type_id\": 1,\n    \"start_date\": \"2024-02-01\",\n    \"end_date\": \"2024-02-05\",\n    \"days_count\": 5,\n    \"status\": \"approved\",\n    \"approved_by\": 1,\n    \"approved_at\": \"2024-01-15T14:30:00.000000Z\",\n    \"employee\": {\n        \"id\": 1,\n        \"first_name\": \"John\",\n        \"last_name\": \"Doe\"\n    },\n    \"leaveType\": {\n        \"id\": 1,\n        \"name\": \"Annual Leave\"\n    },\n    \"approver\": {\n        \"id\": 1,\n        \"name\": \"Admin User\"\n    }\n}"
+				},
+				{
+					"name": "Insufficient Balance",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"approved_by\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests/1/approve",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests",
+								"1",
+								"approve"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Insufficient leave balance\",\n    \"available\": 3,\n    \"requested\": 5,\n    \"current_used\": 12,\n    \"annual_quota\": 15,\n    \"carried_over\": 0\n}"
+				},
+				{
+					"name": "Validation Error",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests/1/approve",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests",
+								"1",
+								"approve"
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"error\": \"Validation failed\",\n    \"errors\": {\n        \"approved_by\": [\n            \"The approved by field is required.\"\n        ]\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Reject Leave Request",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/leave-requests/1/reject",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"leave-requests",
+						"1",
+						"reject"
+					]
+				},
+				"description": "Reject a leave request. If the request was previously approved, the balance will be restored (handled by model events). Updates status to 'rejected'."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests/1/reject",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests",
+								"1",
+								"reject"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"id\": 1,\n    \"employee_id\": 1,\n    \"leave_type_id\": 1,\n    \"start_date\": \"2024-02-01\",\n    \"end_date\": \"2024-02-05\",\n    \"days_count\": 5,\n    \"status\": \"rejected\",\n    \"employee\": {\n        \"id\": 1,\n        \"first_name\": \"John\",\n        \"last_name\": \"Doe\"\n    },\n    \"leaveType\": {\n        \"id\": 1,\n        \"name\": \"Annual Leave\"\n    },\n    \"approver\": null\n}"
+				}
+			]
+		},
+		{
+			"name": "Delete Leave Request",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/leave-requests/1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"leave-requests",
+						"1"
+					]
+				},
+				"description": "Delete a leave request. This will trigger model events to recalculate the employee leave balance if the request was approved."
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/leave-requests/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"leave-requests",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"body": "{\n    \"message\": \"Leave request deleted successfully\"\n}"
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
+
